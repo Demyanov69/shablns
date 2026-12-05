@@ -2,18 +2,18 @@
 
 Десять одностраничных сайтов для юристов. Каталог [доступен на GitHub Pages](https://demyanov69.github.io/shablns/), а в режиме [«Листать все»](https://demyanov69.github.io/shablns/?view=all) макеты идут подряд в полном размере.
 
-| Шаблон | Специализация | Раздел для сопровождения |
-| --- | --- | --- |
-| [Контур](https://demyanov69.github.io/shablns/?template=kontur) | Договорное право | Памятки и PDF |
-| [Лад](https://demyanov69.github.io/shablns/?template=lad) | Семейное право | Вопросы перед консультацией |
-| [Опора](https://demyanov69.github.io/shablns/?template=opora) | Недвижимость | Чек-листы |
-| [Такт](https://demyanov69.github.io/shablns/?template=takt) | Трудовые споры | Разборы практики |
-| [Стоик](https://demyanov69.github.io/shablns/?template=stoik) | Уголовное право | Процессуальный гид |
-| [Глосса](https://demyanov69.github.io/shablns/?template=glossa) | Интеллектуальные права | Авторский журнал |
-| [Лимит](https://demyanov69.github.io/shablns/?template=limit) | Банкротство | Экран оценки дела |
-| [Аргумент](https://demyanov69.github.io/shablns/?template=argument) | Коммерческие споры | Картотека кейсов |
-| [Меридиан](https://demyanov69.github.io/shablns/?template=meridian) | Международные сделки | Расписание консультаций |
-| [Смысл](https://demyanov69.github.io/shablns/?template=smysl) | Налоговое право | Библиотека материалов |
+| Шаблон | Специализация | Раздел для сопровождения | Сценарий прокрутки |
+| --- | --- | --- | --- |
+| [Контур](https://demyanov69.github.io/shablns/?template=kontur) | Договорное право | Листы согласования и памятки | Заполнение линии согласования |
+| [Лад](https://demyanov69.github.io/shablns/?template=lad) | Семейное право | Форматы встречи | Раскрывающиеся дуги |
+| [Опора](https://demyanov69.github.io/shablns/?template=opora) | Недвижимость | Досье на объекты | Горизонтальная галерея |
+| [Такт](https://demyanov69.github.io/shablns/?template=takt) | Трудовые споры | Уроки по документам | Шкала прогресса и раскрытие карточек |
+| [Стоик](https://demyanov69.github.io/shablns/?template=stoik) | Уголовное право | Процессуальная карта | Поворот шестиугольной рамки |
+| [Глосса](https://demyanov69.github.io/shablns/?template=glossa) | Интеллектуальные права | Кейсы авторов и брендов | Перелистывание обложек |
+| [Лимит](https://demyanov69.github.io/shablns/?template=limit) | Банкротство | Сценарии кризиса | Вращающийся веер карточек |
+| [Аргумент](https://demyanov69.github.io/shablns/?template=argument) | Коммерческие споры | Арбитражное досье | Поворот папки с подсветкой |
+| [Меридиан](https://demyanov69.github.io/shablns/?template=meridian) | Международные сделки | Маршрут и расписание встречи | Сближение точек маршрута |
+| [Смысл](https://demyanov69.github.io/shablns/?template=smysl) | Налоговое право | План налогового дела и материалы | Волна и раскрытие глав |
 
 Первые пять входят в базовую коллекцию, следующие пять — в премиум. У каждого макета есть герой-блок с переходом к контактам, блок доверия, разделы «Обо мне» и «Связаться». Имена, цифры и контакты демонстрационные. Календарь, оценка и другие премиум-элементы показывают внешний вид и состояния интерфейса. Запись, отправка данных, расчёты и загрузка документов не реализованы.
 
@@ -27,6 +27,6 @@ npm run dev
 npm run build
 ```
 
-Проект использует HTML, CSS, React и Vite. Тексты и фотографии заданы в `src/data.js` и `src/stories.js`. У каждого сайта своя композиция разделов в `src/editions.jsx`. Стили каталога, общие стили макетов и оформление отдельных страниц находятся в `src/gallery.css`, `src/templates.css` и `src/editions.css`. Фотографии Unsplash загружаются по прямым ссылкам. В `public/photos` лежат резервные копии для случая ошибки загрузки. Шрифты с кириллицей поставляются через Fontsource. Статическая сборка из `dist` публикуется из корня ветки `gh-pages`.
+Проект использует HTML, CSS, React и Vite. Тексты и фотографии заданы в `src/data.js` и `src/stories.js`. Композиции страниц заданы в `src/editions.jsx`, а прокрутка и визуальные демо — в `src/scenes.jsx`, `src/scenes.css` и `src/reels.js`. При включённом системном ограничении анимации демо можно переключать вручную. Стили каталога, общие стили макетов и оформление отдельных страниц находятся в `src/gallery.css`, `src/templates.css` и `src/editions.css`. Фотографии Unsplash загружаются по прямым ссылкам. В `public/photos` лежат резервные копии для случая ошибки загрузки. Шрифты с кириллицей поставляются через Fontsource. Статическая сборка из `dist` публикуется из корня ветки `gh-pages`.
 
 Для обновления превью после правок откройте `?template=<id>&capture` в окне 1440×900. Снимок первого экрана сохраните в `public/previews/<id>.webp` с размерами 1200×750. Уменьшенный снимок целой страницы сохраните в `public/previews/<id>-long.webp`.

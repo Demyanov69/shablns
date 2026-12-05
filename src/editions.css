@@ -1,11 +1,4 @@
 /* Контур: договорная папка. */
-.kontur-hero { background: var(--accent); color: var(--accent-fg); }
-.kontur-grid { display: grid; grid-template-columns: 1.08fr .92fr; grid-template-rows: 1fr auto; min-height: 790px; padding-block: 36px 22px; gap: 23px 4vw; }
-.kontur-opening { display: grid; align-content: space-between; gap: 30px; padding-block: 22px 4px; }
-.kontur-opening h1 { font-size: clamp(72px, 9.3vw, 143px); }
-.kontur-grid .hero-art { align-self: stretch; --photo-position: 55% center; }
-.kontur-grid .hero-credit { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 16px; }
-.kontur-hero .legal-button { background: var(--bg); color: var(--accent); }
 .theme-kontur .legal-brand, .theme-kontur .trust dt, .kontur-directory .section-lead { color: var(--accent); }
 .kontur-directory .subject-index li { grid-template-columns: 34px 1fr; gap: 10px 22px; }
 .kontur-directory .subject-index p { grid-column: 2; }
@@ -34,14 +27,6 @@
 .theme-kontur .contact-section { background: var(--fg); }
 
 /* Лад: портрет и мягкая последовательность глав. */
-.lad-grid { min-height: 805px; padding-block: 40px 20px; position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; align-items: start; gap: 17px; }
-.lad-grid .hero-copy { grid-area: 1 / 1 / 3 / 3; color: var(--accent); pointer-events: none; }
-.lad-grid .hero-copy h1 { line-height: .72; letter-spacing: -.083em; }
-.lad-grid .hero-last { font-style: italic; padding-left: 3vw; }
-.lad-grid .hero-art { grid-area: 1 / 2 / 3; height: 710px; width: 75%; justify-self: end; border-radius: 48% 48% 0 0; --photo-position: center 26%; margin-right: 1vw; }
-.lad-grid .hero-art::after { content: ''; position: absolute; inset: 12px; border: 1px solid #fff4d88a; border-radius: inherit; pointer-events: none; }
-.lad-grid .hero-action { grid-area: 2 / 1; padding-bottom: 22px; }
-.lad-grid .hero-credit { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 14px; }
 .theme-lad .trust { background: var(--panel); }
 .family-section > .legal-wrap > .section-lead { text-align: center; }
 .family-grid { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: clamp(18px, 4vw, 53px); margin-top: 58px; }
@@ -63,18 +48,6 @@
 .theme-lad .contact-card { background: var(--accent-fg); color: var(--accent); padding: 25px; border-radius: 86px 0 0 0; }
 
 /* Опора: архитектурная сетка и досье. */
-.opora-grid { display: grid; grid-template-columns: .83fr 1.17fr; grid-template-rows: 1fr auto; gap: 11px; padding-block: 22px; }
-.opora-grid > * { border-radius: 9px; }
-.opora-grid .hero-copy { padding: clamp(22px, 4vw, 63px); display: grid; align-content: space-between; min-height: 505px; color: var(--accent-fg); background: var(--accent); }
-.opora-grid .hero-copy h1 { font-size: clamp(50px, 5.4vw, 79px); letter-spacing: -.08em; }
-.opora-grid .hero-art { --photo-position: 58% center; }
-.opora-grid .hero-action { align-self: stretch; display: grid; align-content: start; max-width: none; padding: 24px 23px; background: #e9e9dc; }
-.opora-grid .hero-action p { max-width: 41ch; }
-.opora-key { background: var(--fg); color: var(--bg); position: relative; overflow: hidden; min-height: 187px; padding: 23px; display: flex; flex-direction: column; justify-content: space-between; gap: 50px; }
-.plan-icon { width: 120px; height: 103px; position: absolute; right: 12%; inset-block-start: 18px; border: 1px solid #fdfdf1a0; transform: skewY(-12deg); }
-.plan-icon::before, .plan-icon::after { content: ''; position: absolute; border: 1px solid #fdfdf1a0; }
-.plan-icon::before { inset: 13px 10px 0 55%; }
-.plan-icon::after { inset: 0 60% 22px 12px; }
 .theme-opora .trust { background: var(--panel); }
 .buildings-section .static-cards { grid-template-columns: 1.24fr 1fr .8fr; gap: 12px; }
 .buildings-section .static-cards article { background: var(--panel); overflow: hidden; border-radius: 9px; }
@@ -96,14 +69,6 @@
 .theme-opora .contact-card { background: var(--bg); border: 0; border-radius: 8px; padding: 26px; }
 
 /* Такт: открытая хроника трудового дела. */
-.takt-hero { background: var(--bg); color: var(--accent); border-bottom: 1px solid var(--line); }
-.takt-grid { position: relative; display: grid; grid-template-columns: 1fr .7fr; grid-template-rows: auto 1fr auto; min-height: 795px; gap: 14px 18px; padding-block: 34px 30px; }
-.takt-issue { display: flex; justify-content: space-between; grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 11px; }
-.takt-grid .hero-copy { grid-area: 2 / 1 / 4 / 3; align-self: start; pointer-events: none; }
-.takt-grid .hero-copy h1 { line-height: .73; }
-.takt-grid .hero-last { margin-left: 5vw; -webkit-text-stroke: 1px var(--accent); color: transparent; }
-.takt-grid .hero-art { grid-area: 2 / 2 / 4; width: 100%; max-width: 510px; justify-self: end; --photo-filter: grayscale(1) contrast(.9); --photo-position: center 33%; clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); }
-.takt-grid .hero-action { grid-area: 3 / 1; max-width: 43ch; }
 .theme-takt .trust { background: var(--accent); color: var(--accent-fg); }
 .labor-section .section-lead { position: sticky; top: 85px; align-self: start; }
 .labor-timeline li { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 22px; align-items: start; min-height: 143px; padding-bottom: 30px; }
@@ -127,13 +92,7 @@
 .takt-check .tick-list li::before { transform: rotate(45deg); }
 
 /* Стоик: спокойная тёмная композиция и процессуальный гид. */
-.stoik-hero, .theme-stoik .legal-header { background: var(--accent); color: var(--accent-fg); }
-.stoik-hero .hero-art { position: absolute; z-index: -1; inset: 0 0 0 33%; --photo-position: 54% 26%; --photo-filter: saturate(.52); }
-.stoik-hero .hero-art::after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, #282b4a 0%, #282b4a2b 61%, #12142122); }
-.stoik-opening { display: grid; grid-template-columns: 1fr; min-height: 780px; align-items: start; padding-block: 31px 52px; row-gap: 48px; }
-.stoik-opening .hero-credit { width: 100%; }
-.stoik-opening .hero-copy h1 { line-height: .87; }
-.stoik-opening .legal-button { background: var(--bg); color: var(--fg); }
+.theme-stoik .legal-header { background: var(--accent); color: var(--accent-fg); }
 .theme-stoik .trust .trust-grid > div { text-align: center; padding-inline: 6px; }
 .stoik-practice .subject-index li { grid-template-columns: 85px 1fr .65fr; padding-block: 31px; }
 .stoik-guide { background: var(--accent); color: var(--accent-fg); }
@@ -147,14 +106,6 @@
 .stoik-statement p { font: var(--weight) clamp(36px, 6.8vw, 93px) / 1 var(--head); letter-spacing: -.07em; max-width: 18ch; margin-inline: auto; text-wrap: balance; }
 
 /* Глосса: выпуск журнала, крупный набор и книжная фотография. */
-.glossa-grid { min-height: 830px; display: grid; grid-template-columns: .95fr 1.05fr; grid-template-rows: auto 1fr auto; gap: 20px; padding-block: 26px 37px; color: var(--accent); }
-.glossa-masthead { display: flex; justify-content: space-between; gap: 12px; grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 15px; }
-.glossa-grid .hero-copy { grid-area: 2 / 1 / 4 / 3; align-self: start; pointer-events: none; }
-.glossa-grid .hero-copy h1 { line-height: .69; letter-spacing: -.09em; }
-.glossa-grid .hero-last { font-style: italic; }
-.glossa-grid .hero-art { grid-area: 2 / 2 / 4; width: 79%; justify-self: end; border-radius: 48% 48% 0 0; --photo-filter: saturate(.58) sepia(.13); }
-.glossa-grid .hero-art::after { content: ''; position: absolute; inset: 12px; border: 1px solid #fff4d8ac; border-radius: inherit; }
-.glossa-grid .hero-action { grid-area: 3 / 1; align-self: end; color: var(--fg); padding-bottom: 12px; }
 .theme-glossa .legal-brand, .theme-glossa .trust-grid { color: var(--accent); }
 .journal-section { background: var(--accent); color: var(--accent-fg); }
 .journal-spread { display: grid; grid-template-columns: 1.55fr .85fr; gap: 16px; margin-top: clamp(35px, 5vw, 75px); }
@@ -175,17 +126,8 @@
 .glossa-steps .stage-mark { border: 0; background: var(--accent); color: var(--accent-fg); border-radius: 50%; width: 68px; height: 68px; }
 
 /* Лимит: крупная рабочая шкала и аналитические панели. */
-.limit-grid { min-height: 800px; display: grid; grid-template-columns: 1fr .95fr; grid-template-rows: 1fr auto; gap: 13px; padding-block: 25px; }
-.limit-grid > * { border: 1px solid var(--line); }
-.limit-grid .hero-copy { background: var(--accent); color: var(--accent-fg); padding: clamp(23px, 3.6vw, 55px); display: grid; align-content: space-between; }
-.limit-grid .hero-copy h1 { font-size: clamp(66px, 9.1vw, 141px); }
-.limit-grid .hero-art { clip-path: polygon(8% 0, 100% 0, 100% 88%, 92% 100%, 0 100%, 0 12%); --photo-filter: grayscale(1) brightness(.75); }
-.limit-grid .hero-action { max-width: none; padding: 20px 23px; align-self: stretch; background: var(--panel); }
-.limit-grid .hero-action p { max-width: 40ch; }
-.limit-index { display: grid; align-content: space-between; position: relative; z-index: 1; gap: 30px; padding: 20px 23px; min-height: 168px; }
-.limit-scanner { height: 25px; width: min(60%, 210px); margin-left: auto; background: repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 2px, transparent 2px, transparent 11px); opacity: .8; }
 .theme-limit .legal-brand, .theme-limit .legal-kicker, .theme-limit .trust dt { color: var(--accent); }
-.limit-grid .hero-copy .legal-kicker, .theme-limit .contact-section .legal-kicker { color: var(--accent-fg); }
+.theme-limit .contact-section .legal-kicker { color: var(--accent-fg); }
 .risk-section .section-lead h2 { color: var(--accent); }
 .risk-grid { display: grid; grid-template-columns: 1.12fr .88fr; margin-top: 55px; border: 1px solid var(--line); }
 .risk-grid article { min-height: 262px; border: 1px solid var(--line); padding: 22px 24px; background: var(--panel); }
@@ -207,13 +149,6 @@
 .limit-log .stage-mark { color: var(--accent); }
 
 /* Аргумент: полноэкранный кадр и судебная картотека. */
-.argument-hero { background: var(--bg); }
-.argument-hero .hero-art { position: absolute; z-index: -1; inset: 0 0 0 21%; --photo-position: 70% center; --photo-filter: grayscale(1) contrast(1.05) brightness(.77); }
-.argument-hero .hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #070d0d, #070d0da8 29%, #070d0d08 74%); }
-.argument-grid { min-height: 795px; padding-block: 29px 41px; display: grid; align-content: space-between; gap: 17px; position: relative; pointer-events: none; }
-.argument-grid .hero-action { pointer-events: auto; }
-.argument-grid .hero-last { color: var(--accent); }
-.argument-cut { position: absolute; display: block; right: 0; bottom: 0; width: 26%; height: 56%; background: var(--accent); clip-path: polygon(100% 0, 100% 100%, 0 100%); pointer-events: none; }
 .theme-argument .legal-brand { color: var(--accent); }
 .argument-cases { background: var(--panel); }
 .argument-docket { display: grid; grid-template-columns: 1.27fr .73fr; margin-top: 52px; }
@@ -245,16 +180,6 @@
 .theme-argument .contact-card { background: var(--bg); color: var(--fg); border: 0; padding: 23px; }
 
 /* Меридиан: диптих, схема сделки и переговорный календарь. */
-.meridian-grid { position: relative; display: grid; grid-template-columns: 1fr .82fr; grid-template-rows: auto 1fr auto; gap: 16px 21px; min-height: 805px; padding-block: 32px 32px; }
-.meridian-grid .hero-copy { grid-area: 1 / 1 / 3 / 3; align-self: start; pointer-events: none; }
-.meridian-grid .hero-copy h1 { line-height: .9; font-size: clamp(62px, 9.9vw, 144px); }
-.meridian-grid .hero-last { display: inline-block; background: var(--bg); padding-right: .18em; }
-.meridian-media { grid-area: 1 / 2 / 4; display: grid; grid-template-rows: 1.42fr .58fr; gap: 8px; }
-.meridian-media .edition-photo { --photo-position: center 45%; }
-.meridian-media .edition-photo:first-child { margin-left: 14%; }
-.meridian-media .edition-photo:last-child { margin-right: 14%; }
-.meridian-grid .hero-action { grid-area: 2 / 1; align-self: end; margin-bottom: 25px; }
-.meridian-tag { grid-area: 3 / 1; border-top: 1px solid var(--line); padding-top: 13px; }
 .theme-meridian .trust { background: var(--fg); color: var(--bg); }
 .meridian-route { background: var(--panel); }
 .route-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: 47px; }
@@ -278,15 +203,6 @@
 .meridian-formats .subject-index li { padding-block: 31px; }
 
 /* Смысл: оглавление практики, жёлтый разделитель и личное досье. */
-.smysl-grid { min-height: 782px; display: grid; grid-template-columns: 1.12fr .88fr; grid-template-rows: 1fr auto; gap: 13px; padding-block: 29px 35px; }
-.smysl-intro { display: grid; align-content: space-between; gap: 35px; border-block: 1px solid var(--line); }
-.smysl-intro .hero-credit { padding-top: 13px; }
-.smysl-grid .hero-copy { padding-bottom: 38px; color: var(--accent); }
-.smysl-grid .hero-copy h1 { font-size: clamp(75px, 10.1vw, 155px); line-height: .72; }
-.smysl-grid .hero-last { font-style: italic; }
-.smysl-grid .hero-art { clip-path: polygon(0 0, 88% 0, 100% 13%, 100% 100%, 12% 100%, 0 87%); --photo-filter: sepia(.2) brightness(.86); }
-.smysl-grid .hero-action { padding-block: 11px; }
-.smysl-hash { display: grid; place-items: center; min-height: 155px; background: var(--accent); color: var(--accent-fg); font: 600 clamp(80px, 11vw, 155px) / .9 var(--head); }
 .theme-smysl .legal-brand, .theme-smysl .trust dt { color: var(--accent); }
 .smysl-stages { background: var(--accent); color: var(--accent-fg); }
 .tax-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 53px; border-block: 1px solid var(--line); }
@@ -306,64 +222,14 @@
 .smysl-prep { background: var(--panel); }
 .theme-smysl .contact-card { background: var(--bg); color: var(--fg); padding: 24px; border: 0; }
 
-@media (max-width: 1100px) {
-  .kontur-grid, .lad-grid, .takt-grid, .stoik-opening, .glossa-grid, .limit-grid, .argument-grid, .meridian-grid, .smysl-grid { min-height: 710px; }
-  .lad-grid .hero-art { height: 605px; }
-  .opora-grid .hero-copy { min-height: 470px; }
-  .opora-grid .hero-copy h1 { font-size: clamp(42px, 6.05vw, 68px); }
-}
 @media (max-width: 960px) {
-  .kontur-grid, .lad-grid, .takt-grid, .stoik-opening, .glossa-grid, .limit-grid, .argument-grid, .meridian-grid, .smysl-grid { min-height: 650px; }
-  .lad-grid .hero-art { height: 548px; }
   .family-grid article:nth-child(2) { margin-top: 44px; }
   .contract-grid .panel-photo { min-height: 560px; }
   .contract-sheet { padding: 22px; }
-  .opora-grid .hero-copy { min-height: 398px; padding: 22px; }
-  .glossa-grid .hero-art { width: 85%; }
-  .smysl-grid .hero-copy h1 { font-size: clamp(73px, 11vw, 119px); }
-  .meridian-grid .hero-copy h1 { font-size: clamp(52px, 9.5vw, 103px); }
   .profile-meridian .profile-image, .profile-glossa .profile-image, .profile-arch .profile-image, .profile-full .profile-image { min-height: 445px; }
   .stoik-practice .subject-index li, .glossa-practice .subject-index li { grid-template-columns: 37px 1fr; }
 }
 @media (max-width: 680px) {
-  .kontur-grid, .lad-grid, .opora-grid, .takt-grid, .glossa-grid, .limit-grid, .meridian-grid, .smysl-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; gap: 15px; padding-block: 27px 18px;
-  }
-  .legal .legal-hero :is(.hero-copy, .hero-art, .hero-action, .hero-credit, .kontur-opening, .lad-grid .hero-last, .glossa-masthead, .meridian-media, .meridian-tag, .takt-issue, .opora-key, .smysl-intro, .smysl-hash, .limit-index) { grid-area: auto; }
-  .legal .legal-hero .hero-copy { pointer-events: auto; }
-  .legal .legal-hero h1, .opora-grid .hero-copy h1, .limit-grid .hero-copy h1 { font-size: clamp(46px, 12.8vw, 78px); line-height: .87; }
-  .kontur-opening { display: contents; }
-  .kontur-grid .hero-art, .lad-grid .hero-art, .opora-grid .hero-art, .takt-grid .hero-art, .glossa-grid .hero-art, .limit-grid .hero-art, .smysl-grid .hero-art {
-    width: 100%; height: clamp(260px, 78vw, 450px); margin: 0;
-  }
-  .kontur-grid .hero-action { order: 2; }
-  .kontur-grid .hero-credit { order: 4; }
-  .kontur-grid .hero-art { order: 3; }
-  .lad-grid .hero-art, .glossa-grid .hero-art { justify-self: center; width: min(82%, 405px); }
-  .lad-grid .hero-copy h1, .glossa-grid .hero-copy h1 { font-size: clamp(70px, 16.8vw, 115px); }
-  .lad-grid .hero-action, .glossa-grid .hero-action { padding-bottom: 8px; }
-  .lad-grid .hero-last, .takt-grid .hero-last { padding-left: 0; margin-left: 0; }
-  .takt-grid .hero-copy h1 { font-size: clamp(75px, 17.6vw, 120px); }
-  .takt-grid .hero-art { clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); --photo-position: center 40%; }
-  .opora-grid .hero-copy { min-height: 225px; gap: 30px; }
-  .opora-grid .hero-art { height: clamp(210px, 65vw, 390px); }
-  .opora-key { min-height: 132px; }
-  .plan-icon { width: 80px; height: 60px; top: 16px; }
-  .stoik-opening, .argument-grid { min-height: 690px; padding-block: 27px 26px; gap: 16px; align-content: space-between; }
-  .stoik-hero .hero-art, .argument-hero .hero-art { inset: 0 0 0 12%; }
-  .stoik-hero .hero-art::after { background: linear-gradient(90deg, #282b4ae8, #282b4a32 82%); }
-  .argument-hero .hero-art { --photo-position: 69% center; }
-  .argument-hero .hero-art::after { background: linear-gradient(90deg, #070d0d, #070d0d4f 70%); }
-  .argument-grid .hero-copy h1 { font-size: clamp(85px, 21vw, 130px); }
-  .argument-cut { display: none; }
-  .meridian-grid .hero-copy h1 { font-size: clamp(39px, 11vw, 72px); }
-  .meridian-media { grid-template-columns: 1fr .58fr; grid-template-rows: minmax(245px, 64vw); gap: 6px; }
-  .meridian-media .edition-photo:first-child, .meridian-media .edition-photo:last-child { margin: 0; }
-  .meridian-grid .hero-action { margin-bottom: 8px; }
-  .smysl-grid .hero-copy h1 { font-size: clamp(66px, 15vw, 100px); }
-  .smysl-intro { gap: 22px; }
-  .smysl-grid .hero-copy { padding-bottom: 24px; }
-  .smysl-hash { min-height: 120px; }
   .contract-grid, .inspection-grid, .family-grid, .journal-spread, .labor-exhibit, .argument-docket, .evidence-grid, .risk-grid, .tax-grid, .buildings-section .static-cards { grid-template-columns: 1fr; gap: 15px; }
   .contract-grid .panel-photo { grid-area: auto; width: 100%; min-height: 280px; }
   .contract-sheet { grid-area: auto; margin: -38px 13px 0; padding: 17px; }
@@ -388,37 +254,13 @@
   .smysl-library .resources-accordion { max-width: none; }
 }
 @media (max-width: 390px) {
-  .legal .legal-hero .hero-copy h1 { font-size: min(14.5vw, 57px); }
-  .legal :is(.lad-grid, .glossa-grid, .takt-grid, .argument-grid) .hero-copy h1 { font-size: 17.2vw; }
-  .legal .meridian-grid .hero-copy h1 { font-size: 11.6vw; }
-  .legal .opora-grid .hero-copy h1 { font-size: 11.9vw; }
   .contact-card { padding-inline: 14px; }
   .calendar-days > * { min-height: 38px; }
 }
 
-/* Редакционные размеры первых экранов на широких viewport. */
+/* Размеры заголовков и варианты контактных секций. */
 .side-editorial .section-lead h2, .split-frame .section-lead h2, .profile-copy .section-lead h2 { font-size: clamp(42px, 5.85vw, 87px); }
-.legal-hero .hero-art img, .meridian-media .edition-photo img { position: absolute; inset: 0; }
 @media (min-width: 681px) {
-  .takt-grid { min-height: 740px; }
-  .meridian-grid { min-height: 766px; }
-  .glossa-grid { min-height: 797px; grid-template-columns: 1.14fr .86fr; grid-template-rows: auto auto minmax(0, 1fr); gap: 17px 0; }
-  .glossa-grid .hero-copy { grid-area: 2 / 1 / 3 / 3; }
-  .glossa-grid .hero-copy .legal-kicker { margin-bottom: 19px; }
-  .glossa-grid .hero-copy h1 { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .15em; font-size: clamp(97px, 13.2vw, 199px); line-height: .73; }
-  .glossa-grid .hero-art { grid-area: 3 / 1 / 4 / 3; width: 100%; border-radius: 0; --photo-position: center 43%; }
-  .glossa-grid .hero-art::after { display: none; }
-  .glossa-grid .hero-action { grid-area: 3 / 2; background: var(--bg); max-width: 385px; justify-self: end; align-self: end; padding: 22px 24px; margin: 0 0 -1px; border-left: 1px solid var(--accent); }
-  .limit-hero { background: var(--accent); color: var(--accent-fg); }
-  .limit-grid { min-height: 782px; grid-template-columns: 1fr .91fr; grid-template-rows: 1fr auto; gap: 15px 3.5vw; }
-  .limit-grid > * { border: 0; }
-  .limit-grid .hero-copy { align-content: end; padding: 20px 0 22px; background: transparent; }
-  .limit-grid .hero-copy h1 { font-size: clamp(77px, 10.3vw, 160px); }
-  .limit-grid .hero-art { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
-  .limit-grid .hero-action { background: transparent; padding: 8px 0 16px; }
-  .limit-grid .hero-action .legal-button { background: var(--accent-fg); color: var(--accent); }
-  .limit-index { align-self: end; border-top: 1px solid var(--line); padding-inline: 0; min-height: 150px; }
-  .limit-scanner { background: repeating-linear-gradient(90deg, currentColor 0, currentColor 2px, transparent 2px, transparent 11px); }
   .theme-limit .contact-section { background: var(--panel); color: var(--fg); border-top: 1px solid var(--accent); }
   .theme-limit .contact-section .legal-kicker { color: var(--accent); }
   .theme-limit .contact-card { background: var(--accent); color: var(--accent-fg); padding: 24px; }
@@ -429,15 +271,8 @@
   .theme-glossa .contact-card { border: 1px solid currentColor; padding: 27px; }
   .theme-meridian .contact-card { border-top: 0; border-left: 1px solid var(--line); padding-left: 30px; }
 }
-@media (min-width: 681px) and (max-width: 1100px) {
-  .meridian-grid, .glossa-grid, .limit-grid, .takt-grid { min-height: 662px; }
-}
 @media (max-width: 680px) {
   .side-editorial .section-lead h2, .split-frame .section-lead h2, .profile-copy .section-lead h2 { font-size: clamp(38px, 9.5vw, 60px); }
-  .glossa-grid .hero-art { border-radius: 0; width: 100%; height: clamp(195px, 51vw, 360px); }
-  .glossa-grid .hero-art::after { display: none; }
-  .limit-grid .hero-art { clip-path: polygon(23% 0, 77% 0, 100% 50%, 77% 100%, 23% 100%, 0 50%); width: min(100%, 410px); justify-self: center; }
-  .limit-grid .limit-index { display: none; }
 }
 .limit-brief { background: var(--panel); }
 .limit-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: clamp(32px, 5vw, 65px); }
@@ -455,5 +290,4 @@
 @media (max-width: 680px) {
   .limit-split, .language-spread { grid-template-columns: 1fr; }
   .language-spread article + article { border: 0; border-top: 1px solid var(--line); }
-  .smysl-grid .hero-action { grid-row: 2; }
 }

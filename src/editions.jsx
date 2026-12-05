@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { arrow, Image, Mark, number } from './visual'
 import { stories } from './stories'
+import { Landing, Showcase } from './scenes'
 
 function Kicker({ children }) {
   return <p className="legal-kicker"><i />{children}</p>
@@ -16,18 +17,6 @@ function CTA({ id, children }) {
 
 function Visual({ name, className = '', eager = false, width }) {
   return <figure className={`edition-photo ${className}`}><Image name={name} eager={eager} width={width} /></figure>
-}
-
-function Title({ t, id }) {
-  return <div className="hero-copy"><Kicker>{t.role}</Kicker><h1 id={id('title')}>{stories[t.id].hero.map((line, i) => <span key={line} className={i === stories[t.id].hero.length - 1 ? 'hero-last' : undefined}>{line}</span>)}</h1></div>
-}
-
-function HeroAction({ t, id }) {
-  return <div className="hero-action"><p>{t.lead}</p><CTA id={id}>{t.cta}</CTA></div>
-}
-
-function Credit({ t }) {
-  return <div className="hero-credit"><span>{t.person}</span><span>{t.city}</span></div>
 }
 
 function Trust({ t }) {
@@ -132,9 +121,15 @@ function Contact({ t, id, sub }) {
     <div className="legal-wrap contact-grid">
       <div className="contact-head"><Kicker>Связаться</Kicker><h2>{t.ending}</h2><p>{sub}</p></div>
       <div className="contact-card">
-        <span className="contact-label">Контакты</span>
+        {['kontur', 'stoik', 'smysl'].includes(t.id) && <div className="contact-brief">
+          <span className="folio">ПРИМЕР ПЕРВОГО ОБРАЩЕНИЯ</span>
+          <div className="contact-field"><span>Имя</span><i /></div>
+          <div className="contact-field"><span>{t.id === 'smysl' ? 'Документ от инспекции' : t.id === 'stoik' ? 'Стадия дела' : 'Предмет договора'}</span><i /></div>
+          <div className="contact-field"><span>Что нужно обсудить</span><i /></div>
+        </div>}
+        <span className="contact-label">{t.person}</span>
         <strong className="contact-email">{`hello@${t.id}.example`}</strong>
-        <div className="contact-facts"><span>{t.person}</span><span>{t.city}</span><span>По предварительной договорённости</span></div>
+        <div className="contact-facts"><span>{t.city}</span><span>По предварительной договорённости</span></div>
       </div>
     </div>
   </section>
@@ -143,11 +138,9 @@ function Contact({ t, id, sub }) {
 function Kontur({ t, id, first }) {
   const s = stories.kontur
   return <>
-    <section className="legal-hero kontur-hero" data-enter><div className="legal-wrap kontur-grid">
-      <div className="kontur-opening"><Title t={t} id={id} /><HeroAction t={t} id={id} /></div>
-      <Visual name="office" eager={first} className="hero-art" /><Credit t={t} />
-    </div></section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section kontur-directory" id={id('services')}><div className="legal-wrap side-editorial">
       <Head eyebrow="Практика" title={s.first} lead="Включаюсь на переговорах, проверяю условия перед подписью и настраиваю работу с регулярными договорами." />
       <Index items={s.situations} />
@@ -164,7 +157,7 @@ function Kontur({ t, id, first }) {
     <section className="edition-section kontur-process"><div className="legal-wrap">
       <Head eyebrow="Рабочий процесс" title="Три шага до рабочей редакции" /><Stages items={s.phases} />
     </div></section>
-    <About t={t} id={id} kind="full" />
+    <About t={t} id={id} photo="advisor" kind="full" />
     <section className="edition-section kontur-library" id={id('resources')}><div className="legal-wrap side-editorial">
       <div><Head eyebrow={t.module} title={t.moduleTitle} lead={t.moduleLead} /><Visual name="paper" /></div>
       <div className="file-pile">{t.items.map(([title, detail], i) => <article key={title}><span className="folio">ПАМЯТКА {number(i)}</span><h3>{title}</h3><p>{detail}</p></article>)}</div>
@@ -176,12 +169,9 @@ function Kontur({ t, id, first }) {
 function Lad({ t, id, first }) {
   const s = stories.lad
   return <>
-    <section className="legal-hero lad-hero" data-enter><div className="legal-wrap lad-grid">
-      <Title t={t} id={id} />
-      <Visual name="woman3" eager={first} className="hero-art" />
-      <HeroAction t={t} id={id} /><Credit t={t} />
-    </div></section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section family-section" id={id('services')}><div className="legal-wrap">
       <Head eyebrow="Семейная практика" title={s.first} />
       <div className="family-grid">{s.situations.map(([title, detail], i) => <article key={title}>
@@ -192,7 +182,7 @@ function Lad({ t, id, first }) {
       <Head eyebrow="Консультация" title="О чём поговорим на первой встрече" />
       <Stages items={s.phases} />
     </div></section>
-    <About t={t} id={id} photo="facade2" kind="arch" quote="Вопросы об имуществе и вопросы о детях часто требуют разных договорённостей. На встрече разбираем их отдельно." />
+    <About t={t} id={id} photo="mediator" kind="arch" quote="Вопросы об имуществе и вопросы о детях часто требуют разных договорённостей. На встрече разбираем их отдельно." />
     <section className="edition-section lad-prep"><div className="legal-wrap split-frame">
       <Visual name="desk" className="panel-photo" />
       <div><Head eyebrow="Что подготовить" title="Запишите то, что хотите обсудить" /><ul className="tick-list"><li>Три вопроса, которые важнее всего решить сейчас</li><li>Имеющиеся соглашения, уведомления и судебные документы</li><li>Даты событий, которые могут повлиять на дальнейшие шаги</li></ul></div>
@@ -208,12 +198,9 @@ function Lad({ t, id, first }) {
 function Opora({ t, id, first }) {
   const s = stories.opora
   return <>
-    <section className="legal-hero opora-hero" data-enter><div className="legal-wrap opora-grid">
-      <Title t={t} id={id} />
-      <Visual name="concrete" eager={first} className="hero-art" /><HeroAction t={t} id={id} />
-      <div className="opora-key"><span className="folio">ПРОВЕРКА ОБЪЕКТОВ</span><span className="plan-icon" aria-hidden="true" /><Credit t={t} /></div>
-    </div></section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section buildings-section" id={id('services')}><div className="legal-wrap">
       <Head eyebrow="Недвижимость" title={s.first} lead="Покупка, аренда и сопровождение расчётов по жилой и коммерческой недвижимости." />
       <StaticCards items={s.situations} images={['interior', 'facade', 'house']} />
@@ -239,13 +226,9 @@ function Opora({ t, id, first }) {
 function Takt({ t, id, first }) {
   const s = stories.takt
   return <>
-    <section className="legal-hero takt-hero" data-enter><div className="legal-wrap takt-grid">
-      <div className="takt-issue"><span>{t.person}</span><span>{t.city}</span></div>
-      <Title t={t} id={id} />
-      <Visual name="portrait5" eager={first} className="hero-art" />
-      <HeroAction t={t} id={id} />
-    </div></section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section labor-section" id={id('services')}><div className="legal-wrap side-editorial">
       <Head eyebrow="Практика" title={s.first} lead="В трудовом споре важно восстановить последовательность событий. От того, когда и как поступил документ, зависит следующий шаг." />
       <ol className="labor-timeline">{s.situations.map(([title, detail], i) => <li key={title}><span className="stage-mark">{number(i)}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}</ol>
@@ -258,7 +241,7 @@ function Takt({ t, id, first }) {
       <Head eyebrow={t.module} title={t.moduleTitle} lead={t.moduleLead} />
       <StaticCards items={t.items} images={['desk', 'document', 'notebook']} />
     </div></section>
-    <About t={t} id={id} photo="woman2" kind="narrow" />
+    <About t={t} id={id} photo="woman3" kind="narrow" />
     <section className="edition-section takt-check"><div className="legal-wrap split-frame">
       <Head eyebrow="Перед разговором" title="Возьмите документы, которые уже есть" />
       <ul className="tick-list"><li>Трудовой договор и дополнительные соглашения</li><li>Уведомления, приказы или запросы объяснений</li><li>Переписку по ситуации и даты важных событий</li></ul>
@@ -270,17 +253,16 @@ function Takt({ t, id, first }) {
 function Stoik({ t, id, first }) {
   const s = stories.stoik
   return <>
-    <section className="legal-hero stoik-hero" data-enter>
-      <Visual name="man3" eager={first} className="hero-art" /><div className="legal-wrap stoik-opening"><Credit t={t} /><Title t={t} id={id} /><HeroAction t={t} id={id} /></div>
-    </section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section stoik-practice" id={id('services')}><div className="legal-wrap">
       <Head eyebrow="Стадии процесса" title={s.first} /><Index items={s.situations} />
     </div></section>
     <section className="edition-section stoik-guide" id={id('resources')}>
       <div className="legal-wrap side-editorial"><div><Head eyebrow={t.module} title={t.moduleTitle} lead={t.moduleLead} /><Visual name="courtroom" /></div><Stages items={t.items} /></div>
     </section>
-    <About t={t} id={id} photo="man" kind="inset" />
+    <About t={t} id={id} photo="man3" kind="inset" />
     <section className="edition-section stoik-prepare"><div className="legal-wrap side-editorial">
       <Head eyebrow="Первая встреча" title="Что обсудим при обращении" /><Notes items={s.phases} />
     </div></section>
@@ -292,13 +274,9 @@ function Stoik({ t, id, first }) {
 function Glossa({ t, id, first }) {
   const s = stories.glossa
   return <>
-    <section className="legal-hero glossa-hero" data-enter><div className="legal-wrap glossa-grid">
-      <div className="glossa-masthead"><span>{t.person}</span><span>{t.city}</span></div>
-      <Title t={t} id={id} />
-      <Visual name="books" eager={first} className="hero-art" />
-      <HeroAction t={t} id={id} />
-    </div></section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section journal-section" id={id('resources')}><div className="legal-wrap">
       <Head eyebrow={t.module} title={t.moduleTitle} lead={t.moduleLead} />
       <div className="journal-spread">
@@ -311,7 +289,7 @@ function Glossa({ t, id, first }) {
     <section className="edition-section glossa-practice" id={id('services')}><div className="legal-wrap">
       <Head eyebrow="Практика" title={s.first} /><Index items={s.situations} />
     </div></section>
-    <About t={t} id={id} kind="glossa" />
+    <About t={t} id={id} photo="client" kind="glossa" />
     <section className="edition-section glossa-steps"><div className="legal-wrap">
       <Head eyebrow="Сопровождение" title="На каком этапе нужен юрист" /><Stages items={s.phases} />
     </div></section>
@@ -329,11 +307,9 @@ function Glossa({ t, id, first }) {
 function Limit({ t, id, first }) {
   const s = stories.limit
   return <>
-    <section className="legal-hero limit-hero" data-enter><div className="legal-wrap limit-grid">
-      <Title t={t} id={id} /><Visual name="tower" eager={first} className="hero-art" /><HeroAction t={t} id={id} />
-      <div className="limit-index"><span className="folio">АНТИКРИЗИСНАЯ ПРАКТИКА</span><span className="limit-scanner" aria-hidden="true" /><Credit t={t} /></div>
-    </div></section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section risk-section" id={id('services')}><div className="legal-wrap">
       <Head eyebrow="Первичный анализ" title={s.first} lead="Четыре группы вопросов, по которым складывается положение бизнеса и его руководителей." />
       <div className="risk-grid">{s.situations.map(([title, detail], i) => <article key={title}><span className="folio">ФАКТОР {number(i)}</span><span className="risk-marker" aria-hidden="true" /><h3>{title}</h3><p>{detail}</p></article>)}</div>
@@ -346,7 +322,7 @@ function Limit({ t, id, first }) {
       <Visual name="columns" className="panel-photo" />
       <div><Head eyebrow="Банкротные споры" title="Защита руководителя" /><Notes items={t.services} /></div>
     </div></section>
-    <About t={t} id={id} kind="limit" />
+    <About t={t} id={id} photo="analyst" kind="limit" />
     <section className="edition-section limit-log"><div className="legal-wrap">
       <Head eyebrow="Порядок работы" title="От массива документов к плану" /><Stages items={s.phases} />
     </div></section>
@@ -364,10 +340,8 @@ function Limit({ t, id, first }) {
 function Argument({ t, id, first }) {
   const s = stories.argument
   return <>
-    <section className="legal-hero argument-hero" data-enter>
-      <Visual name="law" eager={first} className="hero-art" />
-      <div className="legal-wrap argument-grid"><Credit t={t} /><Title t={t} id={id} /><HeroAction t={t} id={id} /><span className="argument-cut" aria-hidden="true" /></div>
-    </section>
+    <Landing t={t} id={id} first={first} />
+    <Showcase t={t} id={id} />
     <section className="edition-section argument-cases" id={id('resources')}><div className="legal-wrap">
       <Head eyebrow="Из судебной практики" title={t.moduleTitle} lead="Обезличенные примеры показывают, какие документы и события становятся центральными в споре." />
       <Cases t={t} />
@@ -389,12 +363,9 @@ function Argument({ t, id, first }) {
 function Meridian({ t, id, first }) {
   const s = stories.meridian
   return <>
-    <section className="legal-hero meridian-hero" data-enter><div className="legal-wrap meridian-grid">
-      <Title t={t} id={id} />
-      <div className="meridian-media"><Visual name="columns" eager={first} className="hero-art" /><Visual name="facade2" eager={first} /></div>
-      <div className="meridian-tag"><Credit t={t} /></div><HeroAction t={t} id={id} />
-    </div></section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section meridian-route" id={id('services')}><div className="legal-wrap">
       <Head eyebrow="Трансграничная практика" title={s.first} lead="Четыре вопроса, которые согласуем со сторонами и местными консультантами до подписания." />
       <div className="route-grid">{s.situations.map(([title, detail], i) => <article key={title}><span className="route-node">{number(i)}</span><h3>{title}</h3><p>{detail}</p></article>)}</div>
@@ -423,12 +394,9 @@ function Meridian({ t, id, first }) {
 function Smysl({ t, id, first }) {
   const s = stories.smysl
   return <>
-    <section className="legal-hero smysl-hero" data-enter><div className="legal-wrap smysl-grid">
-      <div className="smysl-intro"><Credit t={t} /><Title t={t} id={id} /></div>
-      <Visual name="writing" eager={first} className="hero-art" />
-      <HeroAction t={t} id={id} /><div className="smysl-hash" aria-hidden="true">§</div>
-    </div></section>
+    <Landing t={t} id={id} first={first} />
     <Trust t={t} />
+    <Showcase t={t} id={id} />
     <section className="edition-section smysl-stages" id={id('services')}><div className="legal-wrap">
       <Head eyebrow="Налоговая практика" title={s.first} />
       <div className="tax-grid">{s.situations.map(([title, detail], i) => <article key={title}><span className="tax-number">§ {number(i)}</span><div><h3>{title}</h3><p>{detail}</p></div></article>)}</div>
@@ -445,7 +413,7 @@ function Smysl({ t, id, first }) {
         ['С чего начать обсуждение с юристом?', 'Сообщите дату получения документа, налоговый период и какой вопрос поставила инспекция.'],
       ]} />
     </div></section>
-    <About t={t} id={id} kind="smysl" photo="portrait5" />
+    <About t={t} id={id} kind="smysl" photo="contactwoman" />
     <section className="edition-section smysl-prep"><div className="legal-wrap side-editorial">
       <Head eyebrow="Первая встреча" title="Папка перед консультацией" />
       <ul className="tick-list"><li>Требование, акт или решение инспекции</li><li>Период и операции, которые появились в документе</li><li>Копии отправленных ответов и список приложений</li><li>Календарь ближайших процессуальных сроков</li></ul>

@@ -13,6 +13,8 @@ import { Edition } from './editions'
 import './gallery.css'
 import './templates.css'
 import './editions.css'
+import './scenes.css'
+import { reels } from './reels'
 
 const permalink = (id) => `?template=${id}`
 const gallery = './'
@@ -48,7 +50,7 @@ function PreviewCard({ template, index }) {
         <div className="preview-meta">
           <div className="preview-label"><span>{number(index)}</span><span>{template.role}</span></div>
           <div className="preview-name"><h3>{template.name}</h3><span className="round-arrow" aria-hidden="true">{arrow}</span></div>
-          <p>{template.upkeep}</p>
+          <p>{reels[template.id].motion} · {template.upkeep}</p>
         </div>
       </a>
     </article>
@@ -83,7 +85,7 @@ function Gallery() {
           <div className="catalog-intro">
             <div className="catalog-kicker"><span className="catalog-dot" /> КОЛЛЕКЦИЯ ДЛЯ ЮРИСТОВ</div>
             <h1>Сайты для<br /> юридической<br /> <em>практики.</em></h1>
-            <p>Десять готовых дизайнов для адвокатов, частных юристов и бюро. Выберите специализацию, стиль и разделы для своего сайта.</p>
+            <p>Десять готовых дизайнов для адвокатов, частных юристов и бюро. Сравните композиции, сценарии прокрутки и разделы для своей практики.</p>
             <a className="catalog-button" href="#base">Смотреть шаблоны <span aria-hidden="true">↓</span></a>
           </div>
           <div className="catalog-feature">
@@ -170,7 +172,7 @@ function Template({ t, index, standAlone = false, first = false }) {
       <header className="legal-header"><div className="legal-wrap legal-nav">
         <a className="legal-brand" href={`#${t.id}`}><Mark shape={t.mark} />{t.name}</a>
         <nav aria-label={`Разделы сайта «${t.name}»`}>
-          <a href={`#${id('about')}`}>Обо мне</a><a href={`#${id('services')}`}>Практика</a><a href={`#${id('resources')}`}>{t.module}</a>
+          <a href={`#${id('about')}`}>Обо мне</a><a href={`#${id('services')}`}>Практика</a><a href={`#${id('scene')}`}>Демо</a><a href={`#${id('resources')}`}>{t.module}</a>
         </nav>
         <a className="nav-contact" href={`#${id('contact')}`}>Связаться {arrow}</a>
       </div></header>

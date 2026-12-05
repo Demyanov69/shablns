@@ -79,28 +79,6 @@
   .me-posts>div:nth-child(2) { grid-template-columns:1fr 1fr; }
   .me-posts article>div { padding:7px; }
 
-  .st-hero-shell { margin-top:8px; border-radius:19px; }
-  .st-hero-shell .r-nav { padding-inline:4%; }
-  .st-hero { display:block; min-height:390px; padding:7px 12px; }
-  .st-hero>div:first-child { padding:8px 0 11px; width:72%; }
-  .st-hero>.r-photo { inset:19% -13% 0 39%; }
-  .st-hero-label { font-size:8px; right:3%; top:auto; bottom:6%; }
-  .st-hero-facts { gap:7px; flex-direction:column; }
-  .st-fan { padding-top:17px; border-radius:19px; }
-  .st-fan-view { height:230px; }
-  .st-fan-view button { border-radius:17px; }
-  .st-orbit { padding-top:14px; }
-  .st-orbit-board { height:370px; }
-  .st-point { max-width:43%; }
-  .st-point p { font-size:11px; }
-  .st-point-0 { left:0; top:10%; }.st-point-1 { right:0; top:8%; }
-  .st-point-2 { left:0; bottom:5%; }.st-point-3 { right:0; bottom:8%; }
-  .st-final { min-height:0; padding:15px; border-radius:18px 18px 0 0; }
-  .st-final>div:first-child { align-items:start; flex-direction:column; }
-  .st-final .r-choice { grid-template-columns:repeat(2,minmax(0,1fr)); padding-top:8px; }
-  .st-contact { border-radius:14px; font-size:10px; }
-  .st-giant { font-size:30vw; }
-
   .ko-top .r-nav { padding-inline:4%; }
   .ko-hero { min-height:0; align-items:start; display:block; padding:12px 4% 0; }
   .ko-hero>div:first-child { max-width:none; }

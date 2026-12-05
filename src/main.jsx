@@ -9,13 +9,17 @@ import '@fontsource/ibm-plex-mono/latin-500.css'
 import { assetBase, templates } from './data'
 import { arrow, number } from './visual'
 import { refOrder, useReferenceMotion } from './reference-parts'
-import { Opora, Argument, Meridian, Stoik, Kontur } from './reference-pages-a'
+import { Opora, Argument, Meridian, Kontur } from './reference-pages-a'
+import { Stoik } from './stoik'
 import { Takt, Lad, Glossa, Limit, Smysl } from './reference-pages-b'
 import './gallery.css'
 import './reference-base.css'
 import './reference-a.css'
 import './reference-b.css'
 import './reference-mobile.css'
+import './stoik.css'
+import './features.css'
+import './motion.css'
 
 const permalink = (id) => `?template=${id}`
 const gallery = './'
@@ -113,7 +117,7 @@ function Gallery() {
       <footer className="catalog-footer">
         <div className="catalog-wrap">
           <a className="catalog-brand" href={gallery}><GalleryMark /> Правоформа</a>
-          <p>Имена и контакты в макетах демонстрационные. Фотографии Unsplash.</p>
+          <p>Имена и контакты демонстрационные. В макетах использованы фотографии Unsplash и сгенерированные иллюстрации.</p>
           <a href="#content">Наверх ↑</a>
         </div>
       </footer>

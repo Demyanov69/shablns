@@ -2,6 +2,8 @@ import React, { useState } from 'react'
 import { arrow, number } from './visual'
 import { Action, Arrows, Brand, Choice, ContactDetails, FileObject, Head, Icon, MockForm, Nav, NoteList, Photo, Roadmap, Silhouette, SiteFooter, Subscribe } from './reference-parts'
 import { practices } from './reference-copy'
+import { assetBase } from './data'
+import { GlossaFeatures, LadFeatures, LimitFeatures, SmyslFeatures, TaktFeatures } from './features'
 
 const fullFooter = [
   ['Практика', ['services', 'Направления'], ['scene', 'Примеры']],
@@ -22,7 +24,7 @@ export function Takt({ t, id, first }) {
   const block = practices.takt
   const [active, setActive] = useState(0)
   return <>
-    <Nav t={t} id={id} className="r-inner ta-nav" links={[[ 'about','Обо мне'],['services','Практика'],['scene','Как работаю'],['resources','Материалы'],['contact','Контакты']]} />
+    <Nav t={t} id={id} className="r-inner ta-nav" links={[[ 'about','Обо мне'],['services','Практика'],['scene','Как работаю'],['tools','Календарь'],['contact','Контакты']]} />
     <section className="ta-hero r-inner" data-motion>
       <Silhouette name="takt" />
       <Photo name="office" eager={first} className="ta-office" />
@@ -46,6 +48,7 @@ export function Takt({ t, id, first }) {
         <Photo name="man2" /><Photo name="woman" /><Photo name="mediator" /><Photo name="advisor" />
       </div>
     </section>
+    <TaktFeatures id={id} />
     <section className="ta-steps r-inner" id={id('scene')} data-motion>
       <Head title="От первого сообщения до плана действий" />
       <div className="ta-step-grid">{block.process.map(([label, copy], i) => <button key={label} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
@@ -103,6 +106,7 @@ export function Lad({ t, id, first }) {
     <section className="la-articles r-inner" id={id('resources')}><Head tag="Материалы" title="Подготовьтесь к встрече" /><div>
       {data.articles.map(([label, title, copy, image]) => <article key={label}><Photo name={image} /><div><small>{label}</small><h3>{title}</h3><p>{copy}</p><Action href={`#${id('contact')}`}>Обсудить</Action></div></article>)}
     </div></section>
+    <LadFeatures id={id} />
     <section className="la-contact" id={id('contact')}><div className="r-inner"><Head title={t.ending} /><ContactDetails t={t} /></div></section>
     <SiteFooter t={t} id={id} columns={fullFooter} />
   </>
@@ -113,7 +117,7 @@ export function Glossa({ t, id, first }) {
   const topics = ['Дизайн', 'Публикации', 'Медиа']
   const [topic, setTopic] = useState(0)
   return <>
-    <Nav t={t} id={id} className="r-inner gl-nav" links={[[ 'services','Темы'],['scene','Разборы'],['about','Обо мне'],['contact','Контакты']]} />
+    <Nav t={t} id={id} className="r-inner gl-nav" links={[[ 'services','Темы'],['scene','Разборы'],['tools','Статьи'],['about','Обо мне'],['contact','Контакты']]} />
     <section className="gl-hero r-wide" data-motion>
       <Silhouette name="glossa" />
       <div><span className="gl-tag">Право для авторов и команд</span><h1 id={id('title')}>Защищаю то,<br />что вы создаёте</h1><p>{t.lead}</p><a className="gl-search" href={`#${id('scene')}`}><span>Найти тему</span><Icon index={2} /></a></div>
@@ -139,6 +143,7 @@ export function Glossa({ t, id, first }) {
       <div><Photo name="client" /><aside><Icon index={4} /><div><b>Новый материал</b><p>Лицензия на публикацию</p></div></aside></div>
       <div><Head tag="Журнал об авторстве" title="Короткие заметки о правах" lead="Публикации о лицензиях, договорах с подрядчиками и использовании изображений." /><a className="gl-search" href={`#${id('scene')}`}><span>Перейти к разбору</span><Icon /></a></div>
     </section>
+    <GlossaFeatures id={id} />
     <div className="gl-sub r-inner"><Subscribe title="Заметки для творческих команд" text="Об авторстве и договорах простыми словами." /></div>
     <section className="gl-contact r-inner" id={id('contact')}><Head title="Обсудим ваш проект?" /><ContactDetails t={t} /></section>
     <SiteFooter t={t} id={id} columns={fullFooter} />
@@ -151,10 +156,10 @@ export function Limit({ t, id }) {
   const item = data.cards[active]
   const move = (step) => setActive((active + step + data.cards.length) % data.cards.length)
   return <>
-    <Nav t={t} id={id} className="r-inner li-nav" links={[[ 'about','Обо мне'],['services','Практика'],['resources','Форматы'],['contact','Контакты']]} />
+    <Nav t={t} id={id} className="r-inner li-nav" links={[[ 'about','Обо мне'],['services','Практика'],['tools','Кабинет'],['contact','Контакты']]} />
     <section className="li-hero r-inner" data-motion>
       <div className="li-hero-copy"><span>АНТИКРИЗИСНАЯ ПРАКТИКА</span><h1 id={id('title')}>У бизнеса есть<br /><em>следующий шаг</em></h1><div aria-live="polite"><h2>{item[1]}</h2><p>{item[2]}</p></div><Action href={`#${id('services')}`} kind="light">Смотреть сценарии</Action></div>
-      <div className="li-hero-art"><b aria-hidden="true">БАНКРОТСТВО</b><FileObject title={item[3]} label="ЛИМИТ" variant={active} /><i aria-hidden="true" /><i aria-hidden="true" /></div>
+      <div className="li-hero-art"><b aria-hidden="true">БАНКРОТСТВО</b><img className="generated-art li-generated" src={`${assetBase}illustrations/limit.webp`} alt="Иллюстрация антикризисного досье" width="900" height="900" /><i aria-hidden="true" /><i aria-hidden="true" /></div>
       <div className="li-picker">{data.cards.map(([label, , , short], i) => <button key={label} aria-label={label} aria-pressed={i === active} type="button" onClick={() => setActive(i)}><FileObject title={short} label="ЛИМИТ" variant={i} /></button>)}</div>
     </section>
     <section className="li-services r-inner" id={id('services')} data-motion>
@@ -167,11 +172,12 @@ export function Limit({ t, id }) {
       </div>
     </section>
     <section className="li-statement" id={id('about')} data-motion><div className="r-inner">
-      <h2>Дело<br />в документах</h2><FileObject title={item[3]} label="ЛИМИТ" variant={active} /><p>{t.bio}</p><span>Никита Рощин · Юрист по банкротству</span>
+      <h2>Дело<br />в документах</h2><img className="generated-art li-statement-art" src={`${assetBase}illustrations/limit.webp`} alt="" loading="lazy" width="900" height="900" /><p>{t.bio}</p><span>Никита Рощин · Юрист по банкротству</span>
     </div><div className="li-tape"><span>РИСКИ</span><span>ДОКУМЕНТЫ</span><span>ПОЗИЦИЯ</span><span>ЗАЩИТА</span><span>ПЛАН</span></div></section>
     <section className="li-formats r-inner" id={id('resources')} data-motion><Head title="Популярные форматы" /><div>{data.formats.map(([label,title], i) => <article key={label}><FileObject label={label} title={title} variant={i + 1} /><h3>{title}</h3><Action href={`#${id('contact')}`}>Обсудить</Action></article>)}</div></section>
     <section className="li-meet r-inner"><Head title="Форматы встреч" /><div>{data.meetings.map(([label,title], i) => <article key={label}><Icon index={i} /><div><b>{label}</b><p>{title}</p></div></article>)}</div></section>
     <div className="li-second-tape" aria-hidden="true">ЛИМИТ · АНТИКРИЗИСНАЯ ПРАКТИКА · ЛИМИТ · АНТИКРИЗИСНАЯ ПРАКТИКА</div>
+    <LimitFeatures id={id} />
     <section className="li-contact r-inner" id={id('contact')}><MockForm fields={['Имя','Почта','Стадия дела']} /><div><Head title="Связаться" lead="Укажите стадию дела и кто предъявляет требования." /><ContactDetails t={t} /></div></section>
     <SiteFooter t={t} id={id} className="li-footer" columns={[[ 'Материалы',['resources','Форматы работы']], ['Консультация',['contact','Первый разговор']]]} />
   </>
@@ -184,10 +190,10 @@ export function Smysl({ t, id }) {
   const advance = () => setActive((active + 1) % data.covers.length)
   return <>
     <div className="sm-shell r-wide">
-      <Nav t={t} id={id} className="sm-nav" action={false} centerBrand links={[[ 'about','Обо мне'],['services','Практика'],['resources','Материалы']]} />
+      <Nav t={t} id={id} className="sm-nav" action={false} centerBrand links={[[ 'about','Обо мне'],['services','Практика'],['tools','Офисы']]} />
       <section className="sm-hero" data-motion>
         <div className="sm-hero-text"><button type="button" onClick={advance} aria-label="Следующий формат"><span>{number(active)}</span><i />→</button><h1 id={id('title')}>Налоговый разбор</h1></div>
-        <div className="sm-hero-object"><span className="sm-bloom" aria-hidden="true" /><FileObject title={selected[3]} label={selected[0]} variant={active} /><span className="sm-orb orb-one" aria-hidden="true" /><span className="sm-orb orb-two" aria-hidden="true" /></div>
+        <div className="sm-hero-object"><span className="sm-bloom" aria-hidden="true" /><img className="generated-art sm-generated" src={`${assetBase}illustrations/smysl.webp`} alt="Иллюстрация налогового досье" width="900" height="900" /><span className="sm-orb orb-one" aria-hidden="true" /><span className="sm-orb orb-two" aria-hidden="true" /></div>
         <p>{t.lead}</p><div className="sm-actions"><Action href={`#${id('services')}`} kind="outline">Подробнее</Action><Action href={`#${id('contact')}`}>{t.cta}</Action></div>
         <div className="sm-picker">{data.covers.map(([label, , , short], i) => <button type="button" key={label} aria-pressed={i === active} aria-label={label} onClick={() => setActive(i)}><FileObject label="Смысл" title={short} variant={i} /></button>)}</div>
       </section>
@@ -198,9 +204,10 @@ export function Smysl({ t, id }) {
         <div id={id('scene')}>{data.covers.map(([label,title, , short], i) => <button key={label} aria-pressed={i === active} type="button" onClick={() => setActive(i)}><span className="sm-card-glow" aria-hidden="true" /><FileObject label={label} title={short} variant={i} /><strong>{title} {arrow}</strong></button>)}</div>
         <p aria-live="polite" id={id('resources')}>{selected[2]}</p>
       </section>
+      <SmyslFeatures id={id} />
       <section className="sm-contact" id={id('contact')} data-motion>
         <div><Head title="Обсудим вашу ситуацию" lead="Укажите документ инспекции, дату его получения и налоговый период." /><ContactDetails t={t} /></div>
-        <div className="sm-contact-object"><FileObject label={selected[0]} title={selected[3]} variant={active} /></div>
+        <div className="sm-contact-object"><img className="generated-art" src={`${assetBase}illustrations/smysl.webp`} alt="" loading="lazy" width="900" height="900" /></div>
         <MockForm label="Первое обращение" fields={['Имя','Документ от инспекции','Комментарий']} />
       </section>
       <SiteFooter t={t} id={id} />

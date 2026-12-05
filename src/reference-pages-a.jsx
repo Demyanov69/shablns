@@ -1,7 +1,14 @@
 import React, { useState } from 'react'
 import { arrow, number } from './visual'
-import { Action, Arrows, Brand, Choice, ContactDetails, FileObject, Head, Icon, MockForm, Nav, NoteList, Photo, Qa, Silhouette, SiteFooter, Subscribe } from './reference-parts'
+import { Action, Arrows, Brand, Choice, ContactDetails, FileObject, Head, Icon, Nav, NoteList, Photo, Qa, Silhouette, SiteFooter, Subscribe } from './reference-parts'
 import { practices } from './reference-copy'
+import { ArgumentContactForm, Articles, KonturOrder, KonturTimeline, MeridianCallback, MeridianServices, OporaFeatures } from './features'
+
+const argumentPosts = [
+  ['Претензия', 'Что подготовить до подачи иска', 'Сверка расчётов, переписки и приложений.', 'desk', 'Начните с договора, расчёта требований и писем сторон. Привяжите каждый документ к дате и обстоятельству, которое он подтверждает.'],
+  ['Процесс', 'Когда важна переписка', 'Как связать письма с датами исполнения договора.', 'calls', 'Восстановите цепочку писем и приложений. Отдельно отметьте, кто отправил сообщение, когда его получили и что согласовали в ответ.'],
+  ['Документы', 'Хронология коммерческого спора', 'Что фиксировать в таблице событий.', 'writing', 'Соберите события по датам, укажите документ, источники и вопрос, который остаётся открытым. Такая таблица помогает увидеть расхождения.'],
+]
 
 const navFive = [['services', 'Практика'], ['about', 'Обо мне'], ['scene', 'Разборы'], ['resources', 'Материалы'], ['contact', 'Контакты']]
 
@@ -9,7 +16,7 @@ export function Opora({ t, id, first }) {
   const block = practices.opora
   const [active, setActive] = useState(0)
   return <>
-    <Nav t={t} id={id} links={navFive} stacked className="r-inner op-nav" />
+    <Nav t={t} id={id} links={navFive.map(([key, label]) => [key === 'resources' ? 'tools' : key, label])} stacked className="r-inner op-nav" />
     <section className="op-hero" data-motion>
       <Silhouette name="opora" />
       <span className="op-wash" aria-hidden="true" /><span className="op-spark" aria-hidden="true">✦</span>
@@ -41,6 +48,7 @@ export function Opora({ t, id, first }) {
     <section className="op-quotes r-inner"><Head title="Как проходит работа" /><div>
       {block.quotes.map(([name, quote, image]) => <article key={name}><strong aria-hidden="true">“</strong><p>{quote}</p><footer><Photo name={image} /><span>{name}<small>Пример обратной связи</small></span></footer></article>)}
     </div></section>
+    <OporaFeatures id={id} />
     <section className="op-contact r-inner" id={id('contact')}>
       <div><h2>Сделка<br /><em>начинается</em></h2><ContactDetails t={t} /></div>
       <span className="op-contact-sun" aria-hidden="true">✦</span>
@@ -75,11 +83,13 @@ export function Argument({ t, id, first }) {
       <section className="r-inner ar-events"><Head title="Этапы работы" lead="От первого разговора до исполнения решения." />
         <div>{data.events.map(([name, copy], i) => <article key={name}><Photo name={['document', 'office', 'court', 'writing'][i]} /><div><h3>{name}</h3><p>{copy}</p></div></article>)}</div>
       </section>
-      <section className="ar-articles r-inner"><Head title="Заметки о спорах" /><div>
-        {data.articles.map(([label, title, copy, image]) => <article key={label}><Photo name={image} /><h3>{title}</h3><p>{copy}</p></article>)}
-      </div><Action href={`#${id('contact')}`} kind="dark">Обсудить ситуацию</Action></section>
+      <section className="ar-articles r-inner" id={id('tools')} data-motion>
+        <Head title="Мои статьи" lead="Разбираю документы, сроки и позиции по коммерческим спорам." />
+        <Articles items={argumentPosts} />
+        <Action href={`#${id('contact')}`} kind="dark">Обсудить ситуацию</Action>
+      </section>
     </div>
-    <section className="ar-contact" id={id('contact')}><Photo name="architecture" /><div className="r-inner"><div><Head title="Связаться" lead="Укажите предмет спора и ближайшую процессуальную дату." /><MockForm fields={['Имя', 'Стадия спора', 'Краткое описание']} /></div><div><Brand t={t} /><ContactDetails t={t} /></div></div></section>
+    <section className="ar-contact" id={id('contact')}><Photo name="architecture" /><div className="r-inner"><div><Head title="Связаться" lead="Укажите предмет спора и ближайшую процессуальную дату." /><ArgumentContactForm /></div><div><Brand t={t} /><ContactDetails t={t} /></div></div></section>
     <SiteFooter t={t} id={id} />
   </>
 }
@@ -101,7 +111,7 @@ export function Meridian({ t, id, first }) {
     <section className="me-hero" data-motion>
       <div className="me-hero-inner r-inner"><div><span className="r-cap">Сопровождение сделки</span><h1 id={id('title')}>Сделки через границы<br />с понятными условиями</h1><p>{t.lead}</p><div><Action href={`#${id('services')}`}>Смотреть практику</Action><Action href={`#${id('contact')}`} kind="dark">{t.cta}</Action></div></div><Photo name="woman3" eager={first} /></div>
     </section>
-    <section className="me-service" id={id('services')}><div className="r-inner"><Head tag="Практика" title="Чем могу помочь" lead="Веду договоры и переговоры, когда работа идёт в нескольких странах." /><div className="me-service-grid">{data.services.map(([name, copy], i) => <article key={name}><Icon index={i} /><h3>{name}</h3><p>{copy}</p><a href={`#${id('scene')}`}>Подробнее ↗</a></article>)}</div></div></section>
+    <section className="me-service" id={id('services')}><div className="r-inner"><Head tag="Практика" title="Чем могу помочь" lead="Веду договоры и переговоры, когда работа идёт в нескольких странах." /><div className="me-service-grid">{data.services.map(([name, copy], i) => <article key={name}><Icon index={i} /><h3>{name}</h3><p>{copy}</p><a href={`#${id('tools')}`}>Подробнее ↗</a></article>)}</div><MeridianServices items={data.services} id={id} /></div></section>
     <section className="me-about r-inner" id={id('about')}>
       <div><Head tag="Обо мне" title="Две юрисдикции. Одна рабочая версия." lead={t.bio} /><div className="me-bars" aria-hidden="true">{['Договоры', 'Переговоры', 'Координация'].map((name, i) => <div key={name}><span>{name}</span><i style={{ '--bar': `${78 + i * 7}%` }} /></div>)}</div><div className="me-sign"><Photo name="woman3" /><b>{t.person}</b></div></div>
       <div className="me-hexes" data-motion><Photo name="meeting2" /><Photo name="document" /><span>RU<br />EN</span></div>
@@ -118,7 +128,7 @@ export function Meridian({ t, id, first }) {
       <div className="me-case-row">{data.packages.slice(0, 5).map(([label, title, , image], i) => <button key={label} type="button" aria-pressed={caseIndex === i} onClick={() => setCaseIndex(i)}><Photo name={image} /><span>{title}</span></button>)}</div>
     </section>
     <section className="me-contact" id={id('contact')}>
-      <div className="r-inner"><div><Head title="Обсудим вашу сделку" lead="Для начала перечислите страны сторон, стадию переговоров и ключевой вопрос." /><ContactDetails t={t} /></div><Photo name="mediator" /><MockForm label="Назначить встречу" fields={['Имя', 'Страны участников', 'Этап сделки', 'Комментарий']} action="Запись на консультацию" /></div>
+      <div className="r-inner"><div><Head title="Обсудим вашу сделку" lead="Для начала перечислите страны сторон, стадию переговоров и ключевой вопрос." /><ContactDetails t={t} /><a className="r-action light me-call" href="tel:+12025550143">Позвонить {arrow}</a><span className="me-demo-phone">Демонстрационный номер</span></div><Photo name="mediator" /><MeridianCallback /></div>
     </section>
     <div className="me-facts r-inner"><article><Icon index={2} /><div><h3>Очно или онлайн</h3><p>Согласуем удобный формат.</p></div></article><article><Icon index={4} /><div><h3>Русский или английский</h3><p>Работаю с обеими версиями.</p></div></article></div>
     <section className="me-faq r-inner"><Head tag="Перед встречей" title="Частые вопросы" /><Qa items={data.faq} /></section>
@@ -126,44 +136,6 @@ export function Meridian({ t, id, first }) {
     <div className="me-partner r-inner"><span>Договоры</span><span>Переговоры</span><span>RU / EN</span><span>Расчёты</span><span>Координация</span></div>
     <Subscribe title="Заметки о международных сделках" />
     <SiteFooter t={t} id={id} columns={[[ 'Практика', ['services','Услуги'], ['scene','Пакеты']], ['Информация',['about','Обо мне'],['resources','Публикации']], ['Связаться',['contact','Назначить встречу']]]} />
-  </>
-}
-
-export function Stoik({ t, id, first }) {
-  const data = practices.stoik
-  const [active, setActive] = useState(1)
-  const [topic, setTopic] = useState(0)
-  const select = step => setActive((active + step + data.fan.length) % data.fan.length)
-  return <>
-    <div className="st-hero-shell r-wide" data-motion>
-      <Nav t={t} id={id} links={navFive} />
-      <section className="st-hero">
-        <div><span className="r-cap">Адвокат по уголовным делам</span><h1 id={id('title')}>Сергей<br />Волков</h1><p>{t.lead}</p><Action href={`#${id('contact')}`}>{t.cta}</Action><div className="st-hero-facts"><span><b>15 лет</b> адвокатской практики</span><span><b>3 стадии</b> от проверки до суда</span></div></div>
-        <Photo name="man3" eager={first} /><span className="st-hero-label"><Icon />Проверка · Следствие · Суд</span>
-      </section>
-    </div>
-    <section className="st-fan r-wide" id={id('services')} data-motion>
-      <Head tag="Услуги" title="С какими вопросами ко мне обращаются" />
-      <Arrows onPrev={() => select(-1)} onNext={() => select(1)} />
-      <div className="st-fan-view" id={id('scene')}>
-        {data.fan.map(([label, , , image], i) => <button type="button" key={label} aria-pressed={i === active} onClick={() => setActive(i)} style={{ '--shift': i - active, '--depth': Math.abs(i - active), zIndex: 6 - Math.abs(i - active) }}>
-          <Photo name={image} /><span>{label} {arrow}</span>
-        </button>)}
-      </div>
-      <p className="st-fan-answer" aria-live="polite"><strong>{data.fan[active][1]}</strong> {data.fan[active][2]}</p>
-    </section>
-    <section className="st-orbit r-inner" id={id('about')} data-motion>
-      <Head tag="Обо мне" title="Стратегия для каждого этапа дела" lead="Веду уголовные дела лично. На первой встрече определяю процессуальный статус и обсуждаю ближайшие действия." />
-      <div className="st-orbit-board"><div className="st-orbit-center"><FileObject title="Материалы дела" label="СТОИК" variant={2} /></div>
-        {data.orbit.map(([name, copy], i) => <article className={`st-point st-point-${i}`} key={name}><span aria-hidden="true" /><div><h3>{name}</h3><p>{copy}</p></div></article>)}
-      </div>
-    </section>
-    <section className="st-final r-wide" id={id('resources')} data-motion>
-      <div><Head title="Когда стоит начать с консультации" /><p>Выберите ближайший к вашей ситуации этап.</p></div>
-      <Choice items={data.topics} active={topic} onChange={setTopic} />
-      <span className="st-giant" aria-hidden="true">ДОСЬЕ</span>
-      <div className="st-contact" id={id('contact')}><Icon index={2} /><ContactDetails t={t} /><a href={`#${t.id}`} className="r-action">К началу ↑</a></div>
-    </section>
   </>
 }
 
@@ -191,7 +163,8 @@ export function Kontur({ t, id, first }) {
         </article>)}</div>
       </section>
       <section className="ko-about" id={id('about')}><div><Head title="Юридическая опора для вашей команды" /><NoteList items={data.benefits} /></div><Photo name="advisor" /></section>
-      <section className="ko-contact" id={id('contact')}><div id={id('resources')}><Head title={t.ending} lead="Пришлите предмет договора, срок согласования и вопросы к условиям." /></div><ContactDetails t={t} /></section>
+      <KonturTimeline id={id} />
+      <section className="ko-contact" id={id('contact')}><div id={id('resources')}><Head title={t.ending} lead="Пришлите предмет договора, срок согласования и вопросы к условиям." /><ContactDetails t={t} /></div><KonturOrder /></section>
     </div>
   </>
 }
